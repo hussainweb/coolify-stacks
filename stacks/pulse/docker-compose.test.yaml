@@ -1,0 +1,4 @@
+services:
+  pulse:
+    ports:
+      - "7655:7655"

@@ -1,0 +1,31 @@
+services:
+  pulse:
+    image: ghcr.io/rcourtman/pulse:6.10.0
+    container_name: pulse
+    restart: unless-stopped
+    environment:
+      - FRONTEND_PORT=${FRONTEND_PORT:-7655}
+      - TZ=${TZ:-UTC}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - PULSE_DATA_DIR=${PULSE_DATA_DIR:-/data}
+      - PULSE_DEPLOYMENT_METHOD=${PULSE_DEPLOYMENT_METHOD:-docker_compose}
+      # Public URL, Agent Connectivity & Reverse Proxy
+      - PULSE_PUBLIC_URL=${PULSE_PUBLIC_URL:-}
+      - PULSE_AGENT_CONNECT_URL=${PULSE_AGENT_CONNECT_URL:-}
+      - PULSE_TRUSTED_PROXY_CIDRS=${PULSE_TRUSTED_PROXY_CIDRS:-}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
+      # Authentication (leave unset to use first-run browser bootstrap setup)
+      - PULSE_AUTH_USER=${PULSE_AUTH_USER:-}
+      - PULSE_AUTH_PASS=${PULSE_AUTH_PASS:-}
+      - PULSE_AUTH_HIDE_LOCAL_LOGIN=${PULSE_AUTH_HIDE_LOCAL_LOGIN:-false}
+    volumes:
+      - pulse-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:$${FRONTEND_PORT:-7655}/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  pulse-data:
