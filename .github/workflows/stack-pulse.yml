@@ -51,4 +51,4 @@ jobs:
         with:
           coolify_base_url: ${{ secrets.COOLIFY_BASE_URL }}
           coolify_api_token: ${{ secrets.COOLIFY_API_TOKEN }}
-          coolify_resource_uuid: 'REPLACE_WITH_COOLIFY_RESOURCE_UUID'
+          coolify_resource_uuid: 'ht9olkfvsvhmepcnur3tmwoy'
