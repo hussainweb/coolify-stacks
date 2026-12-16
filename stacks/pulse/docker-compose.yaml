@@ -14,9 +14,7 @@ services:
       - PULSE_AGENT_CONNECT_URL=${PULSE_AGENT_CONNECT_URL:-}
       - PULSE_TRUSTED_PROXY_CIDRS=${PULSE_TRUSTED_PROXY_CIDRS:-}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
-      # Authentication (leave unset to use first-run browser bootstrap setup)
-      - PULSE_AUTH_USER=${PULSE_AUTH_USER:-}
-      - PULSE_AUTH_PASS=${PULSE_AUTH_PASS:-}
+      # Authentication (PULSE_AUTH_USER / PULSE_AUTH_PASS omitted so UI/bootstrap auth and /data/.env are not overridden)
       - PULSE_AUTH_HIDE_LOCAL_LOGIN=${PULSE_AUTH_HIDE_LOCAL_LOGIN:-false}
     volumes:
       - pulse-data:/data
